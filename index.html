@@ -932,13 +932,60 @@ function closeRegistrationModal() {
       startQuiz();
     }
 
-    const questions = [
-      {
-        text: "امسال کانون کارآفرینی چه مقامی کسب می‌کند؟",
-        options: ["مقام اول", "قهرمانی", "مدال طلا", "رتبه اول"],
-        correctAnswers: [0, 1, 2, 3]
-      }
-    ];
+    
+const questions = [
+  {
+    text: "کدام سیاره به سیاره سرخ معروف است؟",
+    options: ["زهره", "مریخ", "مشتری", "عطارد"],
+    correctAnswers: [1]
+  },
+  {
+    text: "بزرگ‌ترین اقیانوس جهان کدام است؟",
+    options: ["اطلس", "هند", "آرام", "منجمد شمالی"],
+    correctAnswers: [2]
+  },
+  {
+    text: "نویسنده کتاب شازده کوچولو کیست؟",
+    options: ["ویکتور هوگو", "آنتوان دو سنت اگزوپری", "چارلز دیکنز", "داستایفسکی"],
+    correctAnswers: [1]
+  },
+  {
+    text: "حاصل ۱۲ ضربدر ۸ چند است؟",
+    options: ["۸۶", "۹۲", "۹۶", "۱۰۸"],
+    correctAnswers: [2]
+  },
+  {
+    text: "کدام عنصر نماد شیمیایی O دارد؟",
+    options: ["طلا", "اکسیژن", "نقره", "آهن"],
+    correctAnswers: [1]
+  },
+  {
+    text: "پایتخت ژاپن کدام شهر است؟",
+    options: ["سئول", "پکن", "توکیو", "بانکوک"],
+    correctAnswers: [2]
+  },
+  {
+    text: "کدام حیوان سریع‌ترین حیوان خشکی است؟",
+    options: ["شیر", "یوزپلنگ", "اسب", "گرگ"],
+    correctAnswers: [1]
+  },
+  {
+    text: "کدام قاره بزرگ‌ترین جمعیت را دارد؟",
+    options: ["اروپا", "آفریقا", "آسیا", "آمریکای جنوبی"],
+    correctAnswers: [2]
+  },
+  {
+    text: "کدام گزینه یک زبان برنامه‌نویسی است؟",
+    options: ["HTML", "Python", "HTTP", "Wi-Fi"],
+    correctAnswers: [1]
+  },
+  {
+    text: "آب در فشار معمولی در چند درجه سانتی‌گراد می‌جوشد؟",
+    options: ["۵۰", "۷۵", "۱۰۰", "۱۲۰"],
+    correctAnswers: [2]
+  }
+];
+
 
     let currentQuestionIndex = 0;
     let userAnswers = [];
@@ -1012,9 +1059,34 @@ async function finishQuiz() {
         "Content-Type": "application/x-www-form-urlencoded"
       },
       body: new URLSearchParams({
-        action: "finish",
-        studentId: activeStudentId
-      })
+  action: "finish",
+  studentId: activeStudentId,
+
+  score: String(
+    questions.reduce((total, q, idx) => {
+      return total + (
+        Array.isArray(q.correctAnswers) &&
+        q.correctAnswers.includes(userAnswers[idx]) ? 1 : 0
+      );
+    }, 0)
+  ),
+
+  answers: JSON.stringify(
+    questions.map((q, idx) => {
+      const selected = userAnswers[idx];
+
+      if (selected === undefined) {
+        return "بدون پاسخ";
+      }
+
+      const isCorrect = q.correctAnswers.includes(selected);
+
+      return `پاسخ: ${q.options[selected]} | ${
+        isCorrect ? "درست" : "غلط"
+      }${isCorrect ? "" : " | پاسخ صحیح: " + q.options[q.correctAnswers[0]]}`;
+    })
+  )
+})
     });
 
     let status = null;
@@ -1029,33 +1101,29 @@ async function finishQuiz() {
       throw new Error("ثبت پایان آزمون تأیید نشد.");
     }
 
-    let score = 0;
+    
+quizPage.innerHTML = `
+  <h2 style="color:#e8bd70; margin-bottom:20px;">
+    🎉 آزمون شما به پایان رسید
+  </h2>
 
-    questions.forEach((q, idx) => {
-      if (
-        Array.isArray(q.correctAnswers) &&
-        q.correctAnswers.includes(userAnswers[idx])
-      ) {
-        score++;
-      }
-    });
+  <div style="background:#19243a; padding:35px; border-radius:18px;">
+    <div style="font-size:45px; margin-bottom:15px;">📚</div>
 
-    quizPage.innerHTML = `
-      <h2 style="color:#e8bd70; margin-bottom:20px;">
-        🎉 آزمون به پایان رسید
-      </h2>
-      <div style="background:#19243a; padding:30px; border-radius:18px;">
-        <p style="font-size:18px; margin-bottom:15px;">
-          امتیاز شما:
-          <strong style="color:#e8bd70;">${faNumber(score)}</strong>
-          از <strong>${faNumber(questions.length)}</strong>
-        </p>
-        <p>پایان آزمون شما با موفقیت ثبت شد.</p>
-        <button type="button" class="btn primary" onclick="location.reload()">
-          بازگشت به صفحه اصلی
-        </button>
-      </div>
-    `;
+    <p style="font-size:18px; line-height:2;">
+      پاسخ‌های شما با موفقیت ثبت شد.
+    </p>
+
+    <p style="color:#e8bd70; font-size:17px; margin-top:15px;">
+      لطفاً تا زمان اعلام نتایج منتظر بمانید.
+    </p>
+
+    <button type="button" class="btn primary"
+      onclick="location.reload()">
+      بازگشت به صفحه اصلی
+    </button>
+  </div>
+`;
 
   } catch (error) {
     isFinishing = false;
