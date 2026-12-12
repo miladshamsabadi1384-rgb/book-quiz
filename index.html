@@ -984,6 +984,11 @@ const questions = [
     options: ["۵۰", "۷۵", "۱۰۰", "۱۲۰"],
     correctAnswers: [2]
   }
+  ,
+{
+  type: "essay",
+  text: "به نظر شما مهم‌ترین عاملی که باعث موفقیت یک کارآفرین می‌شود چیست؟ نظر خود را با ذکر دلیل توضیح دهید."
+}
 ];
 
 
@@ -1008,34 +1013,73 @@ let isFinishing = false;
       remainingSeconds--;
     }
 
-    function renderQuestion() {
-      const q = questions[currentQuestionIndex];
-      if (!q) return;
+    
+function renderQuestion() {
+  const q = questions[currentQuestionIndex];
+  if (!q) return;
 
-      document.getElementById("question-number").textContent =
-        `سؤال ${faNumber(currentQuestionIndex + 1)} از ${faNumber(questions.length)}`;
-      document.getElementById("question-text").textContent = q.text;
+  document.getElementById("question-number").textContent =
+    `سؤال ${faNumber(currentQuestionIndex + 1)} از ${faNumber(questions.length)}`;
 
-      const optionsEl = document.getElementById("options");
-      optionsEl.innerHTML = "";
+  document.getElementById("question-text").textContent = q.text;
 
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn secondary" + (userAnswers[currentQuestionIndex] === idx ? " selected" : "");
-        btn.textContent = opt;
-        btn.onclick = () => {
-          userAnswers[currentQuestionIndex] = idx;
-          renderQuestion();
-        };
-        optionsEl.appendChild(btn);
-      });
+  const optionsEl = document.getElementById("options");
+  optionsEl.innerHTML = "";
 
-      const nextBtn = document.getElementById("next-question");
-      nextBtn.textContent = currentQuestionIndex === questions.length - 1
-        ? "پایان آزمون ✓"
-        : "سؤال بعدی ←";
-    }
+  if (q.type === "essay") {
+    const textarea = document.createElement("textarea");
+
+    textarea.placeholder = "پاسخ خود را اینجا بنویسید...";
+    textarea.value = userAnswers[currentQuestionIndex] || "";
+    textarea.rows = 7;
+
+    textarea.style.cssText = `
+      width: 100%;
+      box-sizing: border-box;
+      padding: 18px;
+      border-radius: 12px;
+      background: #101a2d;
+      color: white;
+      border: 1px solid #66502f;
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 2;
+      resize: vertical;
+      direction: rtl;
+    `;
+
+    textarea.oninput = () => {
+      userAnswers[currentQuestionIndex] = textarea.value;
+    };
+
+    optionsEl.appendChild(textarea);
+
+  } else {
+    q.options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+
+      btn.type = "button";
+      btn.className = "btn secondary" +
+        (userAnswers[currentQuestionIndex] === idx ? " selected" : "");
+
+      btn.textContent = opt;
+
+      btn.onclick = () => {
+        userAnswers[currentQuestionIndex] = idx;
+        renderQuestion();
+      };
+
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  const nextBtn = document.getElementById("next-question");
+
+  nextBtn.textContent =
+    currentQuestionIndex === questions.length - 1
+      ? "پایان آزمون ✓"
+      : "سؤال بعدی ←";
+}
 
    
 async function finishQuiz() {
@@ -1072,20 +1116,22 @@ async function finishQuiz() {
   ),
 
   answers: JSON.stringify(
-    questions.map((q, idx) => {
-      const selected = userAnswers[idx];
+  questions.slice(0, 10).map((q, idx) => {
+    const selected = userAnswers[idx];
 
-      if (selected === undefined) {
-        return "بدون پاسخ";
-      }
+    if (selected === undefined) {
+      return "بدون پاسخ";
+    }
 
-      const isCorrect = q.correctAnswers.includes(selected);
+    const isCorrect = q.correctAnswers.includes(selected);
 
-      return `پاسخ: ${q.options[selected]} | ${
-        isCorrect ? "درست" : "غلط"
-      }${isCorrect ? "" : " | پاسخ صحیح: " + q.options[q.correctAnswers[0]]}`;
-    })
-  )
+    return `پاسخ: ${q.options[selected]} | ${
+      isCorrect ? "درست" : "غلط"
+    }${isCorrect ? "" : " | پاسخ صحیح: " + q.options[q.correctAnswers[0]]}`;
+  })
+),
+
+essay: userAnswers[10] || ""
 })
     });
 
