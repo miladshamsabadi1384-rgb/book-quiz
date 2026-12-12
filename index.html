@@ -322,6 +322,7 @@
       gap: 14px;
       max-width: 600px;
       margin: auto;
+      direction: ltr;
     }
 
     .time-box {
@@ -465,6 +466,72 @@
       justify-content: center;
       flex-wrap: wrap;
     }
+
+/* Previous contest winners */
+.winners {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.winners h2 {
+    color: #e8bd70;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.winners .subtitle {
+    color: #c1c5d0;
+    margin-bottom: 35px;
+}
+
+.winners-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    max-width: 750px;
+    margin: auto;
+    flex-wrap: wrap;
+}
+
+.winner-card {
+    flex: 1;
+    min-width: 240px;
+    padding: 28px 20px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #19243a, #101a2d);
+    border: 1px solid #34415b;
+}
+
+.winner-card.first {
+    border-color: #e8bd70;
+}
+
+.winner-card.second {
+    border-color: #aeb8c7;
+}
+
+.winner-card .medal {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.winner-card h3 {
+    color: #e8bd70;
+    margin-bottom: 18px;
+}
+
+.winner-card p {
+    color: #fff;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.winners-note {
+    color: #aeb8c7;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
   </style>
 </head>
 
@@ -508,7 +575,7 @@
           </p>
 
           <div class="actions">
-            <button type="button" class="btn primary" onclick="openConfirmModal()">
+            <button type="button" class="btn primary" onclick="openRegistrationModal()">
               شروع ماجراجویی ←
             </button>
             <a href="#about" class="btn secondary">درباره مسابقه</a>
@@ -541,6 +608,30 @@
             </div>
           </div>
         </section>
+              <section class="winners">
+        <h2>🌟 قهرمانان دوره گذشته</h2>
+        <p class="subtitle">تبریک به برگزیدگان مسابقه کتاب‌خوانی قبلی</p>
+
+        <div class="winners-grid">
+          <div class="winner-card first">
+            <div class="medal">🥇</div>
+            <h3>نفرات اول مشترک</h3>
+            <p>نفیسه فخر شاملو</p>
+            <p>یاسمن ربانی</p>
+          </div>
+
+          <div class="winner-card second">
+            <div class="medal">🥈</div>
+            <h3>نفرات دوم مشترک</h3>
+            <p>ابوالفضل خسروی</p>
+            <p>احد حسینی</p>
+          </div>
+        </div>
+
+        <p class="winners-note">
+          با آرزوی موفقیت برای تمام شرکت‌کنندگان 🌱
+        </p>
+      </section>
       </section>
 
       <section class="countdown-section">
@@ -625,6 +716,52 @@
     </button>
   </section>
 
+<!-- فرم ثبت‌نام شرکت‌کنندگان -->
+<div id="registration-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-icon">📝</div>
+    <h3>ثبت‌نام در مسابقه کتاب‌خوانی</h3>
+    <p>لطفاً اطلاعات خود را با دقت وارد کنید.</p>
+
+    <div style="text-align:right; margin-top:20px;">
+
+      <label for="firstName">نام</label>
+      <input id="firstName" type="text"
+        placeholder="نام خود را وارد کنید"
+        autocomplete="given-name"
+        required
+        style="width:100%; box-sizing:border-box; padding:13px; margin:8px 0 16px; border-radius:10px; border:1px solid #34415b; background:#19243a; color:white;">
+
+      <label for="lastName">نام خانوادگی</label>
+      <input id="lastName" type="text"
+        placeholder="نام خانوادگی خود را وارد کنید"
+        autocomplete="family-name"
+        required
+        style="width:100%; box-sizing:border-box; padding:13px; margin:8px 0 16px; border-radius:10px; border:1px solid #34415b; background:#19243a; color:white;">
+
+      <label for="studentId">شماره دانشجویی</label>
+      <input id="studentId" type="text"
+        placeholder="شماره دانشجویی خود را وارد کنید"
+        autocomplete="off"
+        required
+        style="width:100%; box-sizing:border-box; padding:13px; margin:8px 0 16px; border-radius:10px; border:1px solid #34415b; background:#19243a; color:white;">
+
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn primary"
+        onclick="submitRegistration()">
+        ثبت‌نام و ادامه ←
+      </button>
+
+      <button type="button" class="btn secondary"
+        onclick="closeRegistrationModal()">
+        انصراف
+      </button>
+    </div>
+  </div>
+</div>
+
   <!-- پنجره تأیید ورود به آزمون -->
   <div id="confirm-modal" class="modal-overlay">
     <div class="modal-box">
@@ -675,7 +812,113 @@
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
+    const registrationURL = "https://script.google.com/macros/s/AKfycbxlzI2h7tIFAx26nO4q935hWDJZ3TvO192UcP_fwCJ47ZixPZoWh4XrA-hug7yKa5kzQQ/exec";
 
+
+function checkStudentStatus(studentId) {
+  return new Promise((resolve, reject) => {
+    const callbackName = "__studentStatusCallback";
+    const script = document.createElement("script");
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error("پاسخی از سرور دریافت نشد."));
+    }, 10000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      script.remove();
+      delete window[callbackName];
+    }
+
+    window[callbackName] = (data) => {
+      cleanup();
+      resolve(data);
+    };
+
+    script.onerror = () => {
+      cleanup();
+      reject(new Error("خطا در ارتباط با سرور."));
+    };
+
+    script.src = registrationURL
+      + "?studentId=" + encodeURIComponent(studentId)
+      + "&callback=" + callbackName
+      + "&t=" + Date.now();
+
+    document.body.appendChild(script);
+  });
+}
+
+async function submitRegistration() {
+  const firstName = document.getElementById("firstName").value.trim();
+  const lastName = document.getElementById("lastName").value.trim();
+  const studentId = document.getElementById("studentId").value.trim();
+
+  if (!firstName || !lastName || !studentId) {
+    alert("لطفاً تمام اطلاعات را وارد کنید.");
+    return;
+  }
+
+  const submitButton = document.querySelector(
+    '#registration-modal button[onclick="submitRegistration()"]'
+  );
+
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = "در حال بررسی...";
+  }
+
+  try {
+    let status = await checkStudentStatus(studentId);
+
+    if (status.completed) {
+      alert("شما قبلاً آزمون را به پایان رسانده‌اید و امکان شرکت مجدد ندارید.");
+      return;
+    }
+
+    if (!status.registered) {
+      await fetch(registrationURL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams({
+          action: "register",
+          firstName,
+          lastName,
+          studentId
+        })
+      });
+
+      status = await checkStudentStatus(studentId);
+
+      if (!status.registered) {
+        throw new Error("ثبت‌نام در سرور تأیید نشد.");
+      }
+    }
+activeStudentId = studentId;
+closeRegistrationModal();
+openConfirmModal();
+
+  } catch (error) {
+    alert(error.message || "ارتباط با سرور برقرار نشد.");
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.textContent = "ثبت‌نام و ادامه ←";
+    }
+  }
+}
+
+function openRegistrationModal() {
+  document.getElementById("registration-modal").style.display = "flex";
+}
+
+function closeRegistrationModal() {
+  document.getElementById("registration-modal").style.display = "none";
+}
     function openConfirmModal() {
       document.getElementById("confirm-modal").style.display = "flex";
     }
@@ -701,7 +944,8 @@
     let userAnswers = [];
     let quizTimerInterval = null;
     let remainingSeconds = 30 * 60;
-
+let activeStudentId = "";
+let isFinishing = false;
     function updateQuizTimer() {
       const mins = Math.floor(remainingSeconds / 60);
       const secs = remainingSeconds % 60;
@@ -746,26 +990,85 @@
         : "سؤال بعدی ←";
     }
 
-    function finishQuiz() {
-      clearInterval(quizTimerInterval);
-      let score = 0;
-      questions.forEach((q, idx) => {
-        if (Array.isArray(q.correctAnswers) && q.correctAnswers.includes(userAnswers[idx])) {
-          score++;
-        }
-      });
+   
+async function finishQuiz() {
+  if (isFinishing) return;
+  isFinishing = true;
 
-      const quizPage = document.getElementById("quiz-section");
-      quizPage.innerHTML = `
-        <h2 style="color:#e8bd70; margin-bottom:20px;">🎉 آزمون به پایان رسید</h2>
-        <div style="background:#19243a; padding:30px; border-radius:18px;">
-          <p style="font-size:18px; margin-bottom:15px;">
-            امتیاز شما: <strong style="color:#e8bd70;">${faNumber(score)}</strong> از <strong>${faNumber(questions.length)}</strong>
-          </p>
-          <button type="button" class="btn primary" onclick="location.reload()">بازگشت به صفحه اصلی</button>
-        </div>
-      `;
+  clearInterval(quizTimerInterval);
+
+  const quizPage = document.getElementById("quiz-section");
+
+  quizPage.innerHTML = `
+    <h2 style="color:#e8bd70;">در حال ثبت نتیجه آزمون...</h2>
+    <p>لطفاً صفحه را نبندید.</p>
+  `;
+
+  try {
+    await fetch(registrationURL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: new URLSearchParams({
+        action: "finish",
+        studentId: activeStudentId
+      })
+    });
+
+    let status = null;
+
+    for (let i = 0; i < 5; i++) {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      status = await checkStudentStatus(activeStudentId);
+      if (status.completed) break;
     }
+
+    if (!status || !status.completed) {
+      throw new Error("ثبت پایان آزمون تأیید نشد.");
+    }
+
+    let score = 0;
+
+    questions.forEach((q, idx) => {
+      if (
+        Array.isArray(q.correctAnswers) &&
+        q.correctAnswers.includes(userAnswers[idx])
+      ) {
+        score++;
+      }
+    });
+
+    quizPage.innerHTML = `
+      <h2 style="color:#e8bd70; margin-bottom:20px;">
+        🎉 آزمون به پایان رسید
+      </h2>
+      <div style="background:#19243a; padding:30px; border-radius:18px;">
+        <p style="font-size:18px; margin-bottom:15px;">
+          امتیاز شما:
+          <strong style="color:#e8bd70;">${faNumber(score)}</strong>
+          از <strong>${faNumber(questions.length)}</strong>
+        </p>
+        <p>پایان آزمون شما با موفقیت ثبت شد.</p>
+        <button type="button" class="btn primary" onclick="location.reload()">
+          بازگشت به صفحه اصلی
+        </button>
+      </div>
+    `;
+
+  } catch (error) {
+    isFinishing = false;
+
+    quizPage.innerHTML = `
+      <h2 style="color:#e8bd70;">خطا در ثبت نتیجه</h2>
+      <p>${error.message}</p>
+      <button class="btn primary" onclick="finishQuiz()">
+        تلاش مجدد
+      </button>
+    `;
+  }
+}
 
     function nextQuestion() {
       if (currentQuestionIndex < questions.length - 1) {
@@ -793,6 +1096,7 @@
       quizTimerInterval = setInterval(updateQuizTimer, 1000);
       window.scrollTo(0, 0);
     }
+    window.submitRegistration = submitRegistration;
   </script>
 </body>
 </html>
