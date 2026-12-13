@@ -745,8 +745,74 @@
         autocomplete="off"
         required
         style="width:100%; box-sizing:border-box; padding:13px; margin:8px 0 16px; border-radius:10px; border:1px solid #34415b; background:#19243a; color:white;">
-
+<small
+  id="studentId-error"
+  style="
+    display:none;
+    color:#ff5b65;
+    font-size:12px;
+    margin-top:8px;
+    padding:8px 10px;
+    background:rgba(255,75,85,0.10);
+    border-radius:8px;
+  "
+>
+  ⚠️ شماره دانشجویی باید دقیقاً ۱۰ رقم باشد.
+</small>
     </div>
+   <div style="
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:12px;
+  margin-top:20px;
+  text-align:right;
+">
+
+  <div>
+    <label for="phone" style="display:block; margin-bottom:10px;">
+      شماره موبایل
+    </label>
+    <input
+      id="phone"
+      type="tel"
+      placeholder="09123456789"
+      maxlength="11"
+      inputmode="numeric"
+      autocomplete="tel"
+      required
+      style="width:100%; box-sizing:border-box; padding:15px 8px; background:#19243a; color:white; border:1px solid #34415b; border-radius:12px; font-family:inherit; font-size:13px;"
+    >
+    <small
+  id="phone-error"
+  style="
+    display:none;
+    color:#ff5b65;
+    font-size:12px;
+    margin-top:8px;
+    padding:8px 10px;
+    background:rgba(255,75,85,0.10);
+    border-radius:8px;
+  "
+>
+  ⚠️ شماره موبایل باید با 09 شروع شود و دقیقاً ۱۱ رقم باشد.
+</small>
+  </div>
+
+  <div>
+    <label for="telegram" style="display:block; margin-bottom:10px;">
+      آیدی تلگرام
+    </label>
+    <input
+      id="telegram"
+      type="text"
+      placeholder="@username"
+      autocomplete="off"
+      required
+      style="width:100%; box-sizing:border-box; padding:15px 8px; background:#19243a; color:white; border:1px solid #34415b; border-radius:12px; font-family:inherit; font-size:13px;"
+    >
+  </div>
+
+</div>
 
     <div class="modal-actions">
       <button type="button" class="btn primary"
@@ -849,16 +915,90 @@ function checkStudentStatus(studentId) {
     document.body.appendChild(script);
   });
 }
+const phoneInput = document.getElementById("phone");
+const phoneError = document.getElementById("phone-error");
 
-async function submitRegistration() {
-  const firstName = document.getElementById("firstName").value.trim();
-  const lastName = document.getElementById("lastName").value.trim();
-  const studentId = document.getElementById("studentId").value.trim();
+function validatePhone() {
+  const phone = phoneInput.value.trim();
+  const isValid = /^09\d{9}$/.test(phone);
 
-  if (!firstName || !lastName || !studentId) {
-    alert("لطفاً تمام اطلاعات را وارد کنید.");
-    return;
+  if (phone === "") {
+    phoneError.style.display = "none";
+    phoneInput.style.borderColor = "#34415b";
+    return false;
   }
+
+  if (!isValid) {
+    phoneError.style.display = "block";
+    phoneInput.style.borderColor = "#ff5b65";
+    return false;
+  }
+
+  phoneError.style.display = "none";
+  phoneInput.style.borderColor = "#2ecc71";
+  return true;
+}
+const studentIdInput = document.getElementById("studentId");
+const studentIdError = document.getElementById("studentId-error");
+
+function validateStudentId() {
+  const value = studentIdInput.value.trim();
+  const isValid = /^\d{10}$/.test(value);
+
+  if (value === "") {
+    studentIdError.style.display = "none";
+    studentIdInput.style.borderColor = "#34415b";
+    return false;
+  }
+
+  if (!isValid) {
+    studentIdError.style.display = "block";
+    studentIdInput.style.borderColor = "#ff5b65";
+    return false;
+  }
+
+  studentIdError.style.display = "none";
+  studentIdInput.style.borderColor = "#2ecc71";
+  return true;
+}
+
+studentIdInput.addEventListener("input", validateStudentId);
+studentIdInput.addEventListener("blur", validateStudentId);
+phoneInput.addEventListener("input", validatePhone);
+phoneInput.addEventListener("blur", validatePhone);
+async function submitRegistration() {
+ const firstName = document.getElementById("firstName").value.trim();
+const lastName = document.getElementById("lastName").value.trim();
+const studentId = document.getElementById("studentId").value.trim();
+const mobile = document.getElementById("phone").value.trim();
+const telegram = document.getElementById("telegram").value.trim();
+if (!validatePhone()) {
+  phoneInput.focus();
+  return;
+}
+if (!validateStudentId()) {
+  studentIdInput.focus();
+  return;
+}
+ if (!firstName || !lastName || !studentId || !mobile || !telegram) {
+  alert("لطفاً تمام اطلاعات را وارد کنید.");
+  return;
+}
+
+if (!/^\d{10}$/.test(studentId)) {
+  alert("شماره دانشجویی باید دقیقاً ۱۰ رقم باشد.");
+  return;
+}
+
+if (!/^09\d{9}$/.test(mobile)) {
+  alert("شماره موبایل باید با 09 شروع شود و دقیقاً ۱۱ رقم باشد.");
+  return;
+}
+
+if (!/^@[A-Za-z0-9_]{5,32}$/.test(telegram)) {
+  alert("آیدی تلگرام باید با @ شروع شود و پس از آن ۵ تا ۳۲ حرف انگلیسی، عدد یا زیرخط داشته باشد.");
+  return;
+}
 
   const submitButton = document.querySelector(
     '#registration-modal button[onclick="submitRegistration()"]'
@@ -885,11 +1025,13 @@ async function submitRegistration() {
           "Content-Type": "application/x-www-form-urlencoded"
         },
         body: new URLSearchParams({
-          action: "register",
-          firstName,
-          lastName,
-          studentId
-        })
+  action: "register",
+  firstName,
+  lastName,
+  studentId,
+  mobile,
+  telegram
+})
       });
 
       status = await checkStudentStatus(studentId);
@@ -997,6 +1139,7 @@ const questions = [
     let quizTimerInterval = null;
     let remainingSeconds = 30 * 60;
 let activeStudentId = "";
+let quizStartTime = null;
 let isFinishing = false;
     function updateQuizTimer() {
       const mins = Math.floor(remainingSeconds / 60);
@@ -1085,7 +1228,15 @@ function renderQuestion() {
 async function finishQuiz() {
   if (isFinishing) return;
   isFinishing = true;
+const durationSeconds = quizStartTime
+  ? Math.floor((Date.now() - quizStartTime) / 1000)
+  : 0;
 
+const durationMinutes = Math.floor(durationSeconds / 60);
+const remainingDurationSeconds = durationSeconds % 60;
+
+const formattedDuration =
+  `${faNumber(durationMinutes)} دقیقه و ${faNumber(remainingDurationSeconds)} ثانیه`;
   clearInterval(quizTimerInterval);
 
   const quizPage = document.getElementById("quiz-section");
@@ -1132,6 +1283,8 @@ async function finishQuiz() {
 ),
 
 essay: userAnswers[10] || ""
+,
+duration: formattedDuration
 })
     });
 
@@ -1202,6 +1355,7 @@ quizPage.innerHTML = `
 
       currentQuestionIndex = 0;
       userAnswers = [];
+      quizStartTime = Date.now();
       remainingSeconds = 30 * 60;
 
       renderQuestion();
