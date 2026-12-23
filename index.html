@@ -804,6 +804,54 @@ gap: 8px;
     opacity: 0.3;
   }
 }
+/* حالت پایان آزمون */
+#main-page,
+#quiz-section,
+#registration-modal,
+#login-modal,
+#login-error-modal,
+#waiting-modal,
+#success-modal,
+#confirm-modal {
+  display: none !important;
+}
+
+#exam-ended-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at top, #bd914422, transparent 65%),
+    #0b1020;
+  text-align: center;
+  font-family: 'Vazirmatn', sans-serif;
+}
+
+#exam-ended-screen .ended-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 45px 25px;
+  border: 1px solid #e8bd70;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #19243a, #101a2d);
+  box-shadow: 0 20px 60px #0008;
+}
+
+#exam-ended-screen h1 {
+  color: #e8bd70;
+  font-size: 27px;
+  margin: 20px 0;
+}
+
+#exam-ended-screen p {
+  color: #c1c5d0;
+  line-height: 2.2;
+  font-size: 15px;
+}
   </style>
 </head>
 
@@ -974,7 +1022,20 @@ gap: 8px;
       تمامی حقوق محفوظ است.
     </footer>
   </div>
-
+<div id="exam-ended-screen">
+  <div class="ended-card">
+    <div style="font-size:60px;">🏆</div>
+    <h1>آزمون به اتمام رسید</h1>
+    <p>
+      شرکت‌کننده عزیز، آزمون به پایان رسیده است.
+      <br>
+      لطفاً منتظر اعلام نتایج باشید.
+    </p>
+    <div style="color:#e8bd70; margin-top:25px;">
+      کانون کارآفرینی دانشگاه صنعتی بیرجند
+    </div>
+  </div>
+</div>
   <!-- بخش آزمون -->
   <section id="quiz-section" style="display:none; max-width:900px; margin:50px auto; padding:30px; color:white; text-align:center; direction:rtl;">
     <h2 style="color:#e8bd70;">📚 آزمون کتاب‌خوانی</h2>
