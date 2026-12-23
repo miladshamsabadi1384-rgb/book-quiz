@@ -66,16 +66,21 @@
       font-weight: 400;
       margin-top: 5px;
     }
+.hero {
+  max-width: 1150px;
+  margin: auto;
+  padding: 65px 25px 60px;
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  align-items: center;
+  gap: 30px;
+}
 
-    .hero {
-      max-width: 1150px;
-      margin: auto;
-      padding: 65px 25px 60px;
-      display: grid;
-      grid-template-columns: 1fr 0.85fr;
-      align-items: center;
-      gap: 30px;
-    }
+.hero .countdown-section {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
 
     .tag {
       display: inline-block;
@@ -153,7 +158,8 @@
       margin: 0 auto 80px;
       padding: 0 25px;
       display: grid;
-      grid-template-columns: repeat(3,1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+gap: 8px;
       gap: 18px;
     }
 
@@ -187,6 +193,9 @@
 
     @media(max-width:750px) {
       .hero {
+          .hero .countdown-section {
+    margin: 0;
+  }
         grid-template-columns: 1fr;
         padding-top: 55px;
         gap: 40px;
@@ -485,12 +494,32 @@
 }
 
 .winners-grid {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    max-width: 750px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 100%;
     margin: auto;
-    flex-wrap: wrap;
+}
+
+.winner-card {
+    min-width: 0;
+    padding: 18px 10px;
+    border-radius: 15px;
+}
+
+.winner-card .medal {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.winner-card h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.winner-card p {
+    font-size: 13px;
+    margin: 8px 0;
 }
 
 .winner-card {
@@ -531,7 +560,250 @@
     margin-top: 30px;
     font-size: 14px;
 }
+.competition-sections {
+  max-width: 1150px;
+  margin: 40px auto;
+  padding: 0 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: stretch;
+}
 
+.competition-sections .winners,
+.competition-sections .prizes {
+  padding: 30px 20px;
+  min-width: 0;
+}
+
+.competition-sections .winners h2,
+.competition-sections .prizes h2 {
+  font-size: 24px;
+}
+
+@media (max-width: 750px) {
+  .competition-sections {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 500px) {
+  .winners-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .winner-card {
+    padding: 14px 6px;
+    min-width: 0;
+  }
+
+  .winner-card .medal {
+    font-size: 27px;
+  }
+
+  .winner-card h3 {
+    font-size: 12px;
+  }
+
+  .winner-card p {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+}
+
+  .winner-card {
+    padding: 22px 15px;
+  }
+
+  .winner-card h3 {
+    font-size: 17px;
+  }
+
+  .winner-card p {
+    font-size: 15px;
+  }
+@media (max-width: 500px) {
+  .winner-card p {
+    white-space: nowrap;
+    font-size: 10px;
+  }
+}
+@media (max-width: 500px) {
+  .stats .stat {
+    padding: 12px 5px;
+    min-width: 0;
+  }
+
+  .stats .stat strong {
+    font-size: 17px;
+  }
+
+  .stats .stat small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 750px) {
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px;
+    padding: 15px 10px;
+  }
+
+  .stats .stat {
+    min-width: 0;
+    padding: 12px 4px;
+  }
+
+  .stats .stat strong {
+    font-size: 15px;
+  }
+
+  .stats .stat small {
+    font-size: 9px;
+  }
+}
+/* کوچک‌تر شدن لینک تلگرام فقط در موبایل */
+@media (max-width: 500px) {
+  .telegram-link {
+    padding: 7px 12px;
+    gap: 6px;
+    font-size: 11px;
+    border-radius: 9px;
+  }
+
+  .telegram-link span {
+    font-size: 15px;
+  }
+
+  .telegram-link svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+#waiting-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(5, 10, 22, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+#waiting-modal .modal-content {
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 35px 25px;
+  text-align: center;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #19243a, #101a2d);
+  border: 1px solid #e8bd70;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+  animation: waitingPopup 0.3s ease;
+}
+
+@keyframes waitingPopup {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+#success-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(5, 10, 22, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+#success-modal .modal-content {
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 35px 25px;
+  text-align: center;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #19243a, #101a2d);
+  border: 1px solid #e8bd70;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+  animation: waitingPopup 0.3s ease;
+}
+#login-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(5, 10, 22, 0.85);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+#login-modal .modal-content {
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 35px 25px;
+  text-align: center;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #19243a, #101a2d);
+  border: 1px solid #e8bd70;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+  animation: waitingPopup 0.3s ease;
+}
+
+#login-modal input {
+  font-family: inherit;
+  font-size: 14px;
+  text-align: center;
+}
+#login-error-modal {
+  display: none;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 999999 !important;
+  background: rgba(5, 10, 22, 0.85) !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#login-error-modal .modal-content {
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  padding: 35px 25px;
+  text-align: center;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #19243a, #101a2d);
+  border: 1px solid #e8bd70;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+}
+@keyframes timerBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
   </style>
 </head>
 
@@ -575,14 +847,81 @@
           </p>
 
           <div class="actions">
-            <button type="button" class="btn primary" onclick="openRegistrationModal()">
-              شروع ماجراجویی ←
-            </button>
-            <a href="#about" class="btn secondary">درباره مسابقه</a>
+  <button type="button" class="btn primary" onclick="openRegistrationModal()">
+    ثبت‌نام در آزمون ←
+  </button>
+
+  <button type="button" class="btn secondary" onclick="handleExamStart()">
+    شروع آزمون ←
+  </button>
+
+  <a href="#about" class="btn secondary">درباره مسابقه</a>
+</div>
+        </div>
+
+        <section class="countdown-section">
+  <h2 class="countdown-title">
+    ⏳ شمارش معکوس تا شروع آزمون
+  </h2>
+
+  <p class="countdown-date">
+    چهارشنبه ۲ دی ۱۴۰۵ | ساعت ۱۹:۰۰ (۷ عصر)
+  </p>
+
+  <div class="countdown">
+    <div class="time-box">
+      <strong id="days">۰۰</strong>
+      <span>روز</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="hours">۰۰</strong>
+      <span>ساعت</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="minutes">۰۰</strong>
+      <span>دقیقه</span>
+    </div>
+
+    <div class="time-box">
+      <strong id="seconds">۰۰</strong>
+      <span>ثانیه</span>
+    </div>
+  </div>
+
+  <p class="countdown-message" id="countdown-message">
+    برای رقابت آماده‌ای؟ زمان شروع نزدیک است!
+  </p>
+</section>
+      </section>
+<div class="competition-sections">
+              <section class="winners">
+        <h2>🌟 قهرمانان دوره گذشته</h2>
+        <p class="subtitle">تبریک به برگزیدگان مسابقه کتاب‌خوانی قبلی</p>
+
+        <div class="winners-grid">
+          <div class="winner-card first">
+            <div class="medal">🥇</div>
+            <h3>نفرات اول مشترک</h3>
+            <p>نفیسه فخر شاملو</p>
+            <p>یاسمن ربانی</p>
+          </div>
+
+          <div class="winner-card second">
+            <div class="medal">🥈</div>
+            <h3>نفرات دوم مشترک</h3>
+            <p>ابوالفضل خسروی</p>
+            <p>احد حسینی</p>
           </div>
         </div>
 
-        <section class="prizes">
+        <p class="winners-note">
+          با آرزوی موفقیت برای تمام شرکت‌کنندگان 🌱
+        </p>
+      </section>
+      
+<section class="prizes">
           <h2>🏆 جوایز مسابقه</h2>
           <p class="subtitle">
             برای کسب جایگاه برتر رقابت کن!
@@ -608,68 +947,7 @@
             </div>
           </div>
         </section>
-              <section class="winners">
-        <h2>🌟 قهرمانان دوره گذشته</h2>
-        <p class="subtitle">تبریک به برگزیدگان مسابقه کتاب‌خوانی قبلی</p>
-
-        <div class="winners-grid">
-          <div class="winner-card first">
-            <div class="medal">🥇</div>
-            <h3>نفرات اول مشترک</h3>
-            <p>نفیسه فخر شاملو</p>
-            <p>یاسمن ربانی</p>
-          </div>
-
-          <div class="winner-card second">
-            <div class="medal">🥈</div>
-            <h3>نفرات دوم مشترک</h3>
-            <p>ابوالفضل خسروی</p>
-            <p>احد حسینی</p>
-          </div>
         </div>
-
-        <p class="winners-note">
-          با آرزوی موفقیت برای تمام شرکت‌کنندگان 🌱
-        </p>
-      </section>
-      </section>
-
-      <section class="countdown-section">
-        <h2 class="countdown-title">
-          ⏳ شمارش معکوس تا شروع آزمون
-        </h2>
-
-        <p class="countdown-date">
-          چهارشنبه ۲۵ آذر ۱۴۰۵ | ساعت ۱۲:۰۰ ظهر
-        </p>
-
-        <div class="countdown">
-          <div class="time-box">
-            <strong id="days">۰۰</strong>
-            <span>روز</span>
-          </div>
-
-          <div class="time-box">
-            <strong id="hours">۰۰</strong>
-            <span>ساعت</span>
-          </div>
-
-          <div class="time-box">
-            <strong id="minutes">۰۰</strong>
-            <span>دقیقه</span>
-          </div>
-
-          <div class="time-box">
-            <strong id="seconds">۰۰</strong>
-            <span>ثانیه</span>
-          </div>
-        </div>
-
-        <p class="countdown-message" id="countdown-message">
-          برای رقابت آماده‌ای؟ زمان شروع نزدیک است!
-        </p>
-      </section>
-
       <section class="stats" id="about">
         <div class="stat">
           <strong>۲۰</strong>
@@ -700,12 +978,27 @@
   <!-- بخش آزمون -->
   <section id="quiz-section" style="display:none; max-width:900px; margin:50px auto; padding:30px; color:white; text-align:center; direction:rtl;">
     <h2 style="color:#e8bd70;">📚 آزمون کتاب‌خوانی</h2>
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin:25px 0;">
+  <span id="question-number">سؤال ۰۱ از ۰۱</span>
 
-    <div style="display:flex; justify-content:space-between; margin:25px 0;">
-      <span id="question-number">سؤال ۰۱ از ۰۱</span>
-      <span id="quiz-timer">۳۰:۰۰</span>
-    </div>
+  <span style="color:#e8bd70;">
+    زمان سؤال:
+    <strong id="question-timer">۰۰:۴۰</strong>
+  </span>
 
+  <span>
+    زمان کل:
+    <strong id="quiz-timer">۳۰:۰۰</strong>
+  </span>
+</div>
+<div id="question-progress-container"
+     style="width:100%; height:8px; background:#29364d; border-radius:20px; overflow:hidden; margin-bottom:20px;">
+
+  <div id="question-progress"
+       style="width:100%; height:100%; background:#e8bd70; border-radius:20px; transition:width 1s linear;">
+  </div>
+
+</div>
     <div style="background:#19243a; padding:30px; border-radius:18px;">
       <h3 id="question-text">متن سؤال اینجا نمایش داده می‌شود.</h3>
       <div id="options" style="display:grid; gap:12px; margin-top:25px;"></div>
@@ -796,6 +1089,15 @@
 >
   ⚠️ شماره موبایل باید با 09 شروع شود و دقیقاً ۱۱ رقم باشد.
 </small>
+<label for="university">نام دانشگاه و شهر</label>
+<input
+  id="university"
+  type="text"
+  placeholder="مثلاً دانشگاه صنعتی بیرجند - بیرجند"
+  autocomplete="organization"
+  required
+  style="width:100%; box-sizing:border-box; padding:13px; margin:8px 0 16px; border-radius:10px; border:1px solid #34415b; background:#19243a; color:white;"
+>
   </div>
 
   <div>
@@ -827,26 +1129,158 @@
     </div>
   </div>
 </div>
+<!-- پنجره خطای ورود -->
+<div id="login-error-modal" class="modal">
+  <div class="modal-content">
 
+    <div style="font-size: 45px; margin-bottom: 15px;">⚠️</div>
+
+    <h2 style="color: #e8bd70; margin-bottom: 15px;">
+      ورود ناموفق بود!
+    </h2>
+
+    <p id="login-error-message"
+       style="color: #c1c5d0; line-height: 2;">
+      اطلاعات واردشده صحیح نیست.
+    </p>
+
+    <button type="button" class="btn primary"
+            onclick="closeLoginErrorModal()"
+            style="margin-top: 20px;">
+      متوجه شدم
+    </button>
+
+  </div>
+</div>
+<!-- پنجره ورود به آزمون -->
+<div id="login-modal" class="modal">
+  <div class="modal-content">
+
+    <div style="font-size: 42px; margin-bottom: 12px;">🔐</div>
+
+    <h2 style="color: #e8bd70; margin-bottom: 20px;">
+      ورود به آزمون
+    </h2>
+
+    <input
+      id="login-studentId"
+      type="text"
+      inputmode="numeric"
+      maxlength="10"
+      placeholder="شماره دانشجویی"
+      style="width:100%; box-sizing:border-box; padding:13px; margin:8px 0; border-radius:10px; border:1px solid #34415b; background:#19243a; color:white;"
+    >
+
+    <input
+      id="login-mobile"
+      type="tel"
+      inputmode="numeric"
+      maxlength="11"
+      placeholder="شماره موبایل"
+      style="width:100%; box-sizing:border-box; padding:13px; margin:8px 0; border-radius:10px; border:1px solid #34415b; background:#19243a; color:white;"
+    >
+
+    <input
+      id="login-accessCode"
+      type="text"
+      inputmode="numeric"
+      maxlength="6"
+      placeholder="کد اختصاصی شش‌رقمی"
+      style="width:100%; box-sizing:border-box; padding:13px; margin:8px 0; border-radius:10px; border:1px solid #34415b; background:#19243a; color:white;"
+    >
+
+    <div class="modal-actions" style="margin-top:20px;">
+      <button type="button" class="btn primary" onclick="verifyLogin()">
+        تأیید و ورود ←
+      </button>
+
+      <button type="button" class="btn secondary" onclick="closeLoginModal()">
+        انصراف
+      </button>
+    </div>
+
+  </div>
+</div>
   <!-- پنجره تأیید ورود به آزمون -->
   <div id="confirm-modal" class="modal-overlay">
     <div class="modal-box">
       <div class="modal-icon">⚠️</div>
-      <h3>آماده شروع آزمون هستید؟</h3>
-      <p>
-        با تأیید این پیام، وارد جلسه آزمون می‌شوید و زمان <strong>۳۰ دقیقه‌ای</strong> شما بلافاصله آغاز خواهد شد.<br>
-        لطفاً تا پایان آزمون صفحه را نبندید یا رفرش نکنید.
-      </p>
+      <h3>🎯 آماده‌ای وارد آزمون بشی؟</h3>
+<p>
+  با انتخاب گزینه شروع، وارد مسابقه می‌شی و زمان
+  <strong>۳۰ دقیقه‌ای</strong> آزمونت بلافاصله آغاز می‌شه.
+  <br>
+  پس با تمرکز و آمادگی کامل وارد شو!
+</p>
       <div class="modal-actions">
-        <button type="button" class="btn primary" onclick="confirmAndStartQuiz()">تأیید و ورود به آزمون</button>
-        <button type="button" class="btn secondary" onclick="closeConfirmModal()">انصراف</button>
+        <button type="button" class="btn primary" onclick="confirmAndStartQuiz()">بله، شروع آزمون ←</button>
+<button type="button" class="btn secondary" onclick="closeConfirmModal()">فعلاً نه</button>
       </div>
     </div>
   </div>
+<!-- پنجره آزمون هنوز شروع نشده -->
+<div id="waiting-modal" class="modal">
+  <div class="modal-content">
+    <div style="font-size: 45px; margin-bottom: 15px;">⏳</div>
 
+    <h2 style="color: #e8bd70; margin-bottom: 15px;">
+      آزمون هنوز شروع نشده است!
+    </h2>
+
+    <p style="color: #c1c5d0; line-height: 2;">
+      شرکت‌کننده عزیز، لطفاً کمی صبور باشید.
+      <br>
+      شروع آزمون رأس ساعت ۱۹:۰۰ خواهد بود.
+    </p>
+
+    <button
+      type="button"
+      class="btn primary"
+      onclick="closeWaitingModal()"
+      style="margin-top: 20px;"
+    >
+      متوجه شدم
+    </button>
+  </div>
+</div>
+<!-- پنجره موفقیت ثبت‌نام -->
+<div id="success-modal" class="modal">
+  <div class="modal-content">
+    <div style="font-size: 48px; margin-bottom: 15px;">🎉</div>
+
+    <h2 style="color: #e8bd70; margin-bottom: 15px;">
+      ثبت‌نام با موفقیت انجام شد!
+    </h2>
+
+    <p style="color: #c1c5d0; line-height: 2;">
+  ثبت‌نام شما با موفقیت انجام شد.
+  <br>
+  کد اختصاصی ورود شما:
+</p>
+
+<div id="registration-access-code"
+     style="font-size: 32px; font-weight: 800; letter-spacing: 6px;
+     color: #e8bd70; background: #101a2d; border: 1px dashed #e8bd70;
+     border-radius: 12px; padding: 15px; margin: 15px 0;">
+  ------
+</div>
+
+<p style="color: #ffcf80; line-height: 2;">
+  ⚠️ این کد را یادداشت کنید و برای ورود به آزمون نزد خود نگه دارید.
+</p>
+
+    <button
+      type="button"
+      class="btn primary"
+      onclick="closeSuccessModal()"
+      style="margin-top: 20px;"
+    >
+      متوجه شدم
+    </button>
+  </div>
+</div>
   <script>
-    const examDate = new Date("2026-12-16T12:00:00+03:30").getTime();
-
+    const examDate = new Date("2026-12-23T12:30:00+03:30").getTime();
     const faNumber = (number) =>
       String(number).padStart(2, "0")
         .replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
@@ -972,6 +1406,10 @@ const lastName = document.getElementById("lastName").value.trim();
 const studentId = document.getElementById("studentId").value.trim();
 const mobile = document.getElementById("phone").value.trim();
 const telegram = document.getElementById("telegram").value.trim();
+const university = document.getElementById("university").value.trim();
+const accessCode = String(
+  Math.floor(100000 + Math.random() * 900000)
+);
 if (!validatePhone()) {
   phoneInput.focus();
   return;
@@ -980,7 +1418,7 @@ if (!validateStudentId()) {
   studentIdInput.focus();
   return;
 }
- if (!firstName || !lastName || !studentId || !mobile || !telegram) {
+ if (!firstName || !lastName || !studentId || !mobile || !telegram || !university) {
   alert("لطفاً تمام اطلاعات را وارد کنید.");
   return;
 }
@@ -1024,13 +1462,15 @@ if (!/^@[A-Za-z0-9_]{5,32}$/.test(telegram)) {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded"
         },
-        body: new URLSearchParams({
+       body: new URLSearchParams({
   action: "register",
   firstName,
   lastName,
   studentId,
   mobile,
-  telegram
+  telegram,
+  university,
+  accessCode
 })
       });
 
@@ -1039,17 +1479,27 @@ if (!/^@[A-Za-z0-9_]{5,32}$/.test(telegram)) {
       if (!status.registered) {
         throw new Error("ثبت‌نام در سرور تأیید نشد.");
       }
+      
+    }
+        else {
+      alert("شما قبلاً ثبت‌نام کرده‌اید. برای ورود به آزمون از بخش شروع آزمون استفاده کنید.");
+      return;
     }
 activeStudentId = studentId;
+localStorage.setItem("activeStudentId", studentId);
+
 closeRegistrationModal();
-openConfirmModal();
+
+document.getElementById("registration-access-code").textContent = accessCode;
+
+openSuccessModal();
 
   } catch (error) {
     alert(error.message || "ارتباط با سرور برقرار نشد.");
   } finally {
     if (submitButton) {
       submitButton.disabled = false;
-      submitButton.textContent = "ثبت‌نام و ادامه ←";
+      submitButton.textContent = "ثبت‌نام در آزمون ←";
     }
   }
 }
@@ -1069,10 +1519,10 @@ function closeRegistrationModal() {
       document.getElementById("confirm-modal").style.display = "none";
     }
 
-    function confirmAndStartQuiz() {
-      closeConfirmModal();
-      startQuiz();
-    }
+   function confirmAndStartQuiz() {
+  closeConfirmModal();
+  startQuiz();
+}
 
     
 const questions = [
@@ -1138,7 +1588,11 @@ const questions = [
     let userAnswers = [];
     let quizTimerInterval = null;
     let remainingSeconds = 30 * 60;
+    let questionTimerInterval = null;
+let questionRemainingSeconds = 0;
 let activeStudentId = "";
+// بازیابی شماره دانشجویی ذخیره‌شده در مرورگر
+activeStudentId = localStorage.getItem("activeStudentId") || "";
 let quizStartTime = null;
 let isFinishing = false;
     function updateQuizTimer() {
@@ -1156,7 +1610,86 @@ let isFinishing = false;
       remainingSeconds--;
     }
 
-    
+    const questionTimes = [
+  40, // سؤال اول
+  45, // سؤال دوم
+  30, // سؤال سوم
+  60, // سؤال چهارم
+  40, // سؤال پنجم
+  45, // سؤال ششم
+  30, // سؤال هفتم
+  60, // سؤال هشتم
+  40, // سؤال نهم
+  60  // سؤال دهم
+];
+function startQuestionTimer() {
+  clearInterval(questionTimerInterval);
+if (questions[currentQuestionIndex].type === "essay") {
+  const progressContainer = document.getElementById("question-progress-container");
+if (progressContainer) {
+  progressContainer.style.display = "none";
+}
+  clearInterval(questionTimerInterval);
+
+  const timerEl = document.getElementById("question-timer");
+  if (timerEl) {
+    timerEl.textContent = "بدون محدودیت";
+  }
+
+  return;
+}
+const progressContainer = document.getElementById("question-progress-container");
+if (progressContainer) {
+  progressContainer.style.display = "block";
+}
+  const time = questionTimes[currentQuestionIndex] || 40;
+  questionRemainingSeconds = time;
+
+  updateQuestionTimer();
+
+  questionTimerInterval = setInterval(() => {
+    questionRemainingSeconds--;
+
+    updateQuestionTimer();
+
+    if (questionRemainingSeconds <= 0) {
+      clearInterval(questionTimerInterval);
+      nextQuestion();
+    }
+  }, 1000);
+}
+
+function updateQuestionTimer() {
+  const timerEl = document.getElementById("question-timer");
+  if (!timerEl) return;
+  const progressEl = document.getElementById("question-progress");
+
+if (progressEl) {
+  const totalTime = questionTimes[currentQuestionIndex] || 40;
+  const percentage = (questionRemainingSeconds / totalTime) * 100;
+
+  progressEl.style.width = percentage + "%";
+
+  if (questionRemainingSeconds <= 10) {
+    progressEl.style.background = "#ff4d4d";
+  } else {
+    progressEl.style.background = "#e8bd70";
+  }
+}
+
+  const mins = Math.floor(questionRemainingSeconds / 60);
+  const secs = questionRemainingSeconds % 60;
+
+  timerEl.textContent =
+    `${faNumber(mins).padStart(2, "۰")}:${faNumber(secs).padStart(2, "۰")}`;
+    if (questionRemainingSeconds <= 10) {
+  timerEl.style.color = "#ff4d4d";
+  timerEl.style.animation = "timerBlink 0.6s infinite";
+} else {
+  timerEl.style.color = "#e8bd70";
+  timerEl.style.animation = "none";
+}
+}
 function renderQuestion() {
   const q = questions[currentQuestionIndex];
   if (!q) return;
@@ -1238,7 +1771,7 @@ const remainingDurationSeconds = durationSeconds % 60;
 const formattedDuration =
   `${faNumber(durationMinutes)} دقیقه و ${faNumber(remainingDurationSeconds)} ثانیه`;
   clearInterval(quizTimerInterval);
-
+clearInterval(questionTimerInterval);
   const quizPage = document.getElementById("quiz-section");
 
   quizPage.innerHTML = `
@@ -1301,32 +1834,41 @@ duration: formattedDuration
     }
 
     
-quizPage.innerHTML = `
-  <h2 style="color:#e8bd70; margin-bottom:20px;">
-    🎉 آزمون شما به پایان رسید
-  </h2>
+  quizPage.innerHTML = `
+  <div style="background:linear-gradient(145deg,#19243a,#101a2d); padding:35px 25px; border-radius:20px; border:1px solid #e8bd70;">
 
-  <div style="background:#19243a; padding:35px; border-radius:18px;">
-    <div style="font-size:45px; margin-bottom:15px;">📚</div>
+    <div style="font-size:55px; margin-bottom:15px;">🎉</div>
 
-    <p style="font-size:18px; line-height:2;">
+    <h2 style="color:#e8bd70; margin-bottom:20px;">
+      آزمون شما با موفقیت به پایان رسید
+    </h2>
+
+    <div style="background:#101a2d; padding:22px; border-radius:15px; margin:25px 0;">
+      <div style="font-size:30px;">⏱️</div>
+      <p style="color:#b8c2d6;">مدت زمان شرکت در آزمون</p>
+      <strong style="font-size:22px; color:#e8bd70;">
+        ${formattedDuration}
+      </strong>
+    </div>
+
+    <p style="font-size:15px; line-height:2.2; color:#e5e7eb;">
       پاسخ‌های شما با موفقیت ثبت شد.
     </p>
 
-    <p style="color:#e8bd70; font-size:17px; margin-top:15px;">
-      لطفاً تا زمان اعلام نتایج منتظر بمانید.
-    </p>
+    <div style="background:rgba(232,189,112,0.08); border:1px solid #66502f; border-radius:14px; padding:20px; margin-top:20px;">
+      <p style="line-height:2.2; margin:0;">
+        نتایج آزمون پس از داوری اعضای کانون، از طریق کانال کانون کارآفرینی اطلاع‌رسانی خواهد شد.
+      </p>
+    </div>
 
     <button type="button" class="btn primary"
+      style="margin-top:25px;"
       onclick="location.reload()">
       بازگشت به صفحه اصلی
     </button>
+
   </div>
 `;
-
-  } catch (error) {
-    isFinishing = false;
-
     quizPage.innerHTML = `
       <h2 style="color:#e8bd70;">خطا در ثبت نتیجه</h2>
       <p>${error.message}</p>
@@ -1337,15 +1879,149 @@ quizPage.innerHTML = `
   }
 }
 
-    function nextQuestion() {
-      if (currentQuestionIndex < questions.length - 1) {
-        currentQuestionIndex++;
-        renderQuestion();
-      } else {
-        finishQuiz();
-      }
+   function nextQuestion() {
+  clearInterval(questionTimerInterval);
+
+  if (currentQuestionIndex < questions.length - 1) {
+    currentQuestionIndex++;
+    renderQuestion();
+    startQuestionTimer();
+  } else {
+    finishQuiz();
+  }
+}
+    function openLoginModal() {
+  document.getElementById("login-modal").style.display = "flex";
+}
+
+function closeLoginModal() {
+  document.getElementById("login-modal").style.display = "none";
+}
+
+
+function showLoginError(message) {
+  document.getElementById("login-error-message").textContent = message;
+  document.getElementById("login-error-modal").style.display = "flex";
+}
+
+function closeLoginErrorModal() {
+  document.getElementById("login-error-modal").style.display = "none";
+}
+
+async function handleExamStart() {
+  if (Date.now() < examDate) {
+    openWaitingModal();
+    return;
+  }
+
+  openLoginModal();
+}
+
+function checkLoginWithServer(studentId, mobile, accessCode) {
+  return new Promise((resolve, reject) => {
+    const callbackName = "__studentLoginCallback";
+    const script = document.createElement("script");
+
+    const timeout = setTimeout(() => {
+      cleanup();
+      reject(new Error("زمان پاسخ سرور به پایان رسید."));
+    }, 10000);
+
+    function cleanup() {
+      clearTimeout(timeout);
+      script.remove();
+      delete window[callbackName];
     }
 
+    window[callbackName] = function(data) {
+      cleanup();
+      resolve(data);
+    };
+
+    script.onerror = function() {
+      cleanup();
+      reject(new Error("خطا در ارتباط با سرور."));
+    };
+
+    script.src = registrationURL
+      + "?studentId=" + encodeURIComponent(studentId)
+      + "&mobile=" + encodeURIComponent(mobile)
+      + "&accessCode=" + encodeURIComponent(accessCode)
+      + "&callback=" + callbackName
+      + "&t=" + Date.now();
+
+    document.body.appendChild(script);
+  });
+}
+
+async function verifyLogin() {
+  const studentId = document.getElementById("login-studentId").value.trim();
+  const mobile = document.getElementById("login-mobile").value.trim();
+  const accessCode = document.getElementById("login-accessCode").value.trim();
+
+  if (!/^\d{10}$/.test(studentId)) {
+    showLoginError("شماره دانشجویی باید ۱۰ رقم باشد.");
+    return;
+  }
+
+  if (!/^09\d{9}$/.test(mobile)) {
+    showLoginError("شماره موبایل معتبر نیست.");
+    return;
+  }
+
+  if (!/^\d{6}$/.test(accessCode)) {
+    showLoginError("کد اختصاصی باید ۶ رقم باشد.");
+    return;
+  }
+
+  const button = document.querySelector("#login-modal .btn.primary");
+  button.disabled = true;
+  button.textContent = "در حال بررسی...";
+
+  try {
+    const status = await checkLoginWithServer(
+      studentId,
+      mobile,
+      accessCode
+    );
+
+    if (!status.registered || !status.authenticated) {
+      showLoginError("اطلاعات ورود صحیح نیست. لطفاً دوباره بررسی کنید.");
+      return;
+    }
+
+    if (status.completed) {
+      showLoginError("شما قبلاً آزمون را به پایان رسانده‌اید.");
+      return;
+    }
+
+    activeStudentId = studentId;
+    localStorage.removeItem("activeStudentId");
+
+    closeLoginModal();
+    openConfirmModal();
+
+  } catch (error) {
+    showLoginError("ارتباط با سرور برقرار نشد. لطفاً دوباره تلاش کنید.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "تأیید و ورود ←";
+  }
+}
+function openWaitingModal() {
+  document.getElementById("waiting-modal").style.display = "flex";
+}
+
+function closeWaitingModal() {
+  document.getElementById("waiting-modal").style.display = "none";
+}
+function openSuccessModal() {
+  document.getElementById("success-modal").style.display = "flex";
+}
+
+function closeSuccessModal() {
+  document.getElementById("success-modal").style.display = "none";
+}
     function startQuiz() {
       const mainPage = document.getElementById("main-page");
       const quizPage = document.getElementById("quiz-section");
@@ -1359,6 +2035,7 @@ quizPage.innerHTML = `
       remainingSeconds = 30 * 60;
 
       renderQuestion();
+      startQuestionTimer();
       clearInterval(quizTimerInterval);
       updateQuizTimer();
       quizTimerInterval = setInterval(updateQuizTimer, 1000);
