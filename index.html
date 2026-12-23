@@ -1280,7 +1280,7 @@ gap: 8px;
   </div>
 </div>
   <script>
-    const examDate = new Date("2026-12-23T17:15:00+03:30").getTime();
+    const examDate = new Date("2026-12-23T19:00:00+03:30").getTime();
     const faNumber = (number) =>
       String(number).padStart(2, "0")
         .replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
@@ -1454,12 +1454,7 @@ if (!/^@[A-Za-z0-9_]{5,32}$/.test(telegram)) {
       alert("شما قبلاً آزمون را به پایان رسانده‌اید و امکان شرکت مجدد ندارید.");
       return;
     }
-if (!Array.isArray(status.questions) || status.questions.length !== 11) {
-  showLoginError("سؤالات آزمون از سرور دریافت نشد. لطفاً دوباره تلاش کنید.");
-  return;
-}
 
-questions = status.questions;
     if (!status.registered) {
       await fetch(registrationURL, {
         method: "POST",
@@ -1530,7 +1525,63 @@ function closeRegistrationModal() {
 }
 
     
-let questions = [];
+const questions = [
+  {
+    text: "کدام سیاره به سیاره سرخ معروف است؟",
+    options: ["زهره", "مریخ", "مشتری", "عطارد"],
+    correctAnswers: [1]
+  },
+  {
+    text: "بزرگ‌ترین اقیانوس جهان کدام است؟",
+    options: ["اطلس", "هند", "آرام", "منجمد شمالی"],
+    correctAnswers: [2]
+  },
+  {
+    text: "نویسنده کتاب شازده کوچولو کیست؟",
+    options: ["ویکتور هوگو", "آنتوان دو سنت اگزوپری", "چارلز دیکنز", "داستایفسکی"],
+    correctAnswers: [1]
+  },
+  {
+    text: "حاصل ۱۲ ضربدر ۸ چند است؟",
+    options: ["۸۶", "۹۲", "۹۶", "۱۰۸"],
+    correctAnswers: [2]
+  },
+  {
+    text: "کدام عنصر نماد شیمیایی O دارد؟",
+    options: ["طلا", "اکسیژن", "نقره", "آهن"],
+    correctAnswers: [1]
+  },
+  {
+    text: "پایتخت ژاپن کدام شهر است؟",
+    options: ["سئول", "پکن", "توکیو", "بانکوک"],
+    correctAnswers: [2]
+  },
+  {
+    text: "کدام حیوان سریع‌ترین حیوان خشکی است؟",
+    options: ["شیر", "یوزپلنگ", "اسب", "گرگ"],
+    correctAnswers: [1]
+  },
+  {
+    text: "کدام قاره بزرگ‌ترین جمعیت را دارد؟",
+    options: ["اروپا", "آفریقا", "آسیا", "آمریکای جنوبی"],
+    correctAnswers: [2]
+  },
+  {
+    text: "کدام گزینه یک زبان برنامه‌نویسی است؟",
+    options: ["HTML", "Python", "HTTP", "Wi-Fi"],
+    correctAnswers: [1]
+  },
+  {
+    text: "آب در فشار معمولی در چند درجه سانتی‌گراد می‌جوشد؟",
+    options: ["۵۰", "۷۵", "۱۰۰", "۱۲۰"],
+    correctAnswers: [2]
+  }
+  ,
+{
+  type: "essay",
+  text: "به نظر شما مهم‌ترین عاملی که باعث موفقیت یک کارآفرین می‌شود چیست؟ نظر خود را با ذکر دلیل توضیح دهید."
+}
+];
 
 
     let currentQuestionIndex = 0;
@@ -1540,8 +1591,6 @@ let questions = [];
     let questionTimerInterval = null;
 let questionRemainingSeconds = 0;
 let activeStudentId = "";
-let activeMobile = "";
-let activeAccessCode = "";
 // بازیابی شماره دانشجویی ذخیره‌شده در مرورگر
 activeStudentId = localStorage.getItem("activeStudentId") || "";
 let quizStartTime = null;
@@ -1740,17 +1789,32 @@ clearInterval(questionTimerInterval);
       body: new URLSearchParams({
   action: "finish",
   studentId: activeStudentId,
-  mobile: activeMobile,
-accessCode: activeAccessCode,
 
-  
+  score: String(
+    questions.reduce((total, q, idx) => {
+      return total + (
+        Array.isArray(q.correctAnswers) &&
+        q.correctAnswers.includes(userAnswers[idx]) ? 1 : 0
+      );
+    }, 0)
+  ),
 
   answers: JSON.stringify(
   questions.slice(0, 10).map((q, idx) => {
     const selected = userAnswers[idx];
-    return selected === undefined ? -1 : Number(selected);
+
+    if (selected === undefined) {
+      return "بدون پاسخ";
+    }
+
+    const isCorrect = q.correctAnswers.includes(selected);
+
+    return `پاسخ: ${q.options[selected]} | ${
+      isCorrect ? "درست" : "غلط"
+    }${isCorrect ? "" : " | پاسخ صحیح: " + q.options[q.correctAnswers[0]]}`;
   })
 ),
+
 essay: userAnswers[10] || ""
 ,
 duration: formattedDuration
@@ -1886,10 +1950,8 @@ function checkLoginWithServer(studentId, mobile, accessCode) {
       + "?studentId=" + encodeURIComponent(studentId)
       + "&mobile=" + encodeURIComponent(mobile)
       + "&accessCode=" + encodeURIComponent(accessCode)
-        + "&action=getQuestions"
       + "&callback=" + callbackName
       + "&t=" + Date.now();
-      
 
     document.body.appendChild(script);
   });
@@ -1936,11 +1998,8 @@ async function verifyLogin() {
       return;
     }
 
-   activeStudentId = studentId;
-activeMobile = mobile;
-activeAccessCode = accessCode;
-
-localStorage.removeItem("activeStudentId");
+    activeStudentId = studentId;
+    localStorage.removeItem("activeStudentId");
 
     closeLoginModal();
     openConfirmModal();
