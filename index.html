@@ -1869,6 +1869,9 @@ duration: formattedDuration
 
   </div>
 `;
+  } catch (error) {
+    isFinishing = false;
+
     quizPage.innerHTML = `
       <h2 style="color:#e8bd70;">خطا در ثبت نتیجه</h2>
       <p>${error.message}</p>
